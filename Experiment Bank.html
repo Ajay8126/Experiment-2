@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Banking UI</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #e0f2ff, #f0f8ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .card {
+      background: white;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      max-width: 400px;
+      width: 90%;
+      text-align: center;
+    }
+
+    .title {
+      font-size: 1.8rem;
+      font-weight: bold;
+      margin-bottom: 1rem;
+    }
+
+    .balance {
+      font-size: 1.5rem;
+      color: #2e7d32;
+      margin-bottom: 1.5rem;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    button {
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      color: white;
+      transition: background 0.3s ease;
+    }
+
+    .deposit {
+      background-color: #4caf50;
+    }
+
+    .deposit:hover {
+      background-color: #388e3c;
+    }
+
+    .withdraw {
+      background-color: #f44336;
+    }
+
+    .withdraw:hover {
+      background-color: #d32f2f;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="title">Banking Dashboard</div>
+    <div class="balance" id="balance">Balance: ₹1000</div>
+    <div class="buttons">
+      <button class="deposit" onclick="deposit()">Deposit ₹100</button>
+      <button class="withdraw" onclick="withdraw()">Withdraw ₹100</button>
+    </div>
+  </div>
+
+  <script>
+    let balance = 1000;
+
+    function updateBalance() {
+      document.getElementById('balance').textContent = `Balance: ₹${balance}`;
+    }
+
+    function deposit() {
+      balance += 100;
+      updateBalance();
+    }
+
+    function withdraw() {
+      if (balance >= 100) {
+        balance -= 100;
+        updateBalance();
+      } else {
+        alert('Insufficient Balance');
+      }
+    }
+  </script>
+</body>
+</html>
